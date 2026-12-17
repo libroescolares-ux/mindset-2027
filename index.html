@@ -1,0 +1,1399 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MINDSET · Plan 2027 y Agenda — libroescolar.es</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Inter"', 'system-ui', '-apple-system', 'sans-serif']
+          },
+          colors: {
+            crema: '#FAF6EE',
+            pergamino: '#F3ECE0',
+            salvia: '#DCE6DC',
+            salviaOscura: '#4C6652',
+            niebla: '#DCE6F0',
+            nieblaOscura: '#465F78',
+            melocoton: '#F6E1D5',
+            melocotonOscuro: '#8A5A44',
+            oro: '#B89548',
+            oroClaro: '#DFC584',
+            tinta: '#2E2B26',
+            tintaSuave: '#665F55'
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Estética acuarela pastel + marco dorado inspirada en 'ESTADOS mentales' */
+    body {
+      background-color: #FAF6EE;
+      color: #2E2B26;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-image:
+        radial-gradient(circle at 10% 10%, rgba(220, 230, 220, 0.55) 0%, transparent 42%),
+        radial-gradient(circle at 90% 12%, rgba(220, 230, 240, 0.58) 0%, transparent 44%),
+        radial-gradient(circle at 14% 88%, rgba(246, 225, 213, 0.62) 0%, transparent 45%),
+        radial-gradient(circle at 88% 86%, rgba(220, 230, 220, 0.48) 0%, transparent 42%);
+      background-attachment: fixed;
+      overflow-x: hidden;
+    }
+
+    .marco-dorado {
+      border: 1px solid rgba(184, 149, 72, 0.52);
+      box-shadow:
+        inset 0 0 0 4px rgba(250, 246, 238, 0.85),
+        inset 0 0 0 5px rgba(184, 149, 72, 0.25),
+        0 10px 30px -12px rgba(92, 76, 45, 0.14);
+    }
+
+    .tarjeta-pastel {
+      background: rgba(255, 252, 247, 0.88);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(184, 149, 72, 0.28);
+    }
+
+    .boton-brujula {
+      background: linear-gradient(135deg, #4C6652 0%, #3B5241 100%);
+      color: #FAF6EE;
+      border: 1px solid rgba(223, 197, 132, 0.65);
+      box-shadow: 0 6px 18px -6px rgba(59, 82, 65, 0.45);
+      transition: transform 0.15s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    }
+
+    .boton-brujula:hover {
+      filter: brightness(1.05);
+      box-shadow: 0 8px 22px -6px rgba(59, 82, 65, 0.55);
+    }
+
+    .boton-brujula:active {
+      transform: scale(0.985);
+    }
+
+    /* Vista específica para imprimir / guardar como PDF el diario, compromiso y checklist semanal */
+    #zona-impresion-pdf {
+      display: none;
+    }
+
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 12mm;
+      }
+
+      body {
+        background: #FFFFFF !important;
+        color: #1F1D1A !important;
+        font-size: 11pt;
+      }
+
+      .no-imprimir {
+        display: none !important;
+      }
+
+      #zona-impresion-pdf {
+        display: block !important;
+        width: 100%;
+      }
+
+      .hoja-pdf {
+        border: 1.5px solid #B89548;
+        padding: 16px;
+        border-radius: 12px;
+        background: #FFFDF9;
+        page-break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-salvia selection:text-tinta">
+
+  <!-- Contenedor principal optimizado para móvil y escritorio -->
+  <div class="no-imprimir mx-auto max-w-xl px-3.5 py-4 sm:px-6 sm:py-7">
+
+    <!-- CABECERA CON BRÚJULA GRANDE A LA IZQUIERDA (~3x MINDSET), TÍTULO MINDSET + SUBTÍTULO CURSIVA Y LAURELES PASTEL A LA DERECHA -->
+    <header class="marco-dorado tarjeta-pastel rounded-3xl p-4 sm:p-6 mb-4">
+      <div class="flex items-center justify-between gap-2 sm:gap-4">
+        <!-- Brújula dorada grande (~3x el alto de la palabra MINDSET) a la izquierda -->
+        <div class="shrink-0 flex items-center justify-center" aria-hidden="true">
+          <svg width="88" height="88" viewBox="0 0 96 96" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-16 h-16 sm:w-24 sm:h-24">
+            <circle cx="48" cy="51" r="36" fill="rgba(184,149,72,0.14)" />
+            <circle cx="48" cy="15" r="5" stroke="#B89548" stroke-width="2.2" fill="#FAF6EE" />
+            <rect x="45.5" y="19" width="5" height="6" rx="1.5" fill="#B89548" />
+            <circle cx="48" cy="51" r="31" stroke="#B89548" stroke-width="2.5" fill="#FAF6EE" />
+            <circle cx="48" cy="51" r="25" stroke="#B89548" stroke-width="1" stroke-dasharray="2.5 2.5" />
+            <text x="48" y="34" text-anchor="middle" fill="#7D6227" font-family="Cormorant Garamond, Georgia, serif" font-size="9" font-weight="700">N</text>
+            <text x="48" y="73" text-anchor="middle" fill="#7D6227" font-family="Cormorant Garamond, Georgia, serif" font-size="8" font-weight="600">S</text>
+            <text x="30" y="53.5" text-anchor="middle" fill="#7D6227" font-family="Cormorant Garamond, Georgia, serif" font-size="8" font-weight="600">O</text>
+            <text x="66" y="53.5" text-anchor="middle" fill="#7D6227" font-family="Cormorant Garamond, Georgia, serif" font-size="8" font-weight="600">E</text>
+            <polygon points="48,29 52.5,48 48,54 43.5,48" fill="#B89548" />
+            <polygon points="48,73 43.5,54 48,48 52.5,54" fill="#8EA692" />
+            <circle cx="48" cy="51" r="3.4" fill="#2E2B26" />
+            <circle cx="48" cy="51" r="1.3" fill="#DFC584" />
+          </svg>
+        </div>
+
+        <!-- Centro: MINDSET y justo debajo en cursiva y tamaño pequeño 'actitud mental a diario' -->
+        <div class="flex flex-col items-center text-center min-w-0 flex-1">
+          <h1 class="font-serif text-2xl sm:text-3xl font-semibold tracking-widest text-tinta uppercase leading-none">
+            MINDSET
+          </h1>
+          <p class="mt-1 font-serif italic text-[11px] sm:text-xs tracking-wide text-tintaSuave leading-tight">
+            actitud mental a diario
+          </p>
+        </div>
+
+        <!-- Laureles pastel del mismo tamaño grande (~3x MINDSET) a la derecha -->
+        <div class="shrink-0 flex items-center justify-center" aria-hidden="true">
+          <svg width="88" height="88" viewBox="0 0 96 96" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-16 h-16 sm:w-24 sm:h-24">
+            <!-- Rama izquierda en salvia y niebla pastel -->
+            <path d="M44 82C25 74 16 56 20 33C22 22 27 14 33 10" stroke="#7E9B84" stroke-width="2" stroke-linecap="round" fill="none" />
+            <ellipse cx="26" cy="70" rx="7" ry="3.8" transform="rotate(-35 26 70)" fill="#DCE6DC" stroke="#7E9B84" stroke-width="1.2" />
+            <ellipse cx="20" cy="57" rx="7.5" ry="4" transform="rotate(-15 20 57)" fill="#DCE6F0" stroke="#7E9B84" stroke-width="1.2" />
+            <ellipse cx="19" cy="43" rx="7.5" ry="4" transform="rotate(8 19 43)" fill="#F6E1D5" stroke="#8A6E58" stroke-width="1.2" />
+            <ellipse cx="23" cy="29" rx="7" ry="3.8" transform="rotate(28 23 29)" fill="#DCE6DC" stroke="#7E9B84" stroke-width="1.2" />
+            <ellipse cx="30" cy="18" rx="6.5" ry="3.5" transform="rotate(45 30 18)" fill="#DCE6F0" stroke="#7E9B84" stroke-width="1.2" />
+
+            <!-- Rama derecha en salvia, niebla y melocotón pastel -->
+            <path d="M52 82C71 74 80 56 76 33C74 22 69 14 63 10" stroke="#7E9B84" stroke-width="2" stroke-linecap="round" fill="none" />
+            <ellipse cx="70" cy="70" rx="7" ry="3.8" transform="rotate(35 70 70)" fill="#DCE6DC" stroke="#7E9B84" stroke-width="1.2" />
+            <ellipse cx="76" cy="57" rx="7.5" ry="4" transform="rotate(15 76 57)" fill="#DCE6F0" stroke="#7E9B84" stroke-width="1.2" />
+            <ellipse cx="77" cy="43" rx="7.5" ry="4" transform="rotate(-8 77 43)" fill="#F6E1D5" stroke="#8A6E58" stroke-width="1.2" />
+            <ellipse cx="73" cy="29" rx="7" ry="3.8" transform="rotate(-28 73 29)" fill="#DCE6DC" stroke="#7E9B84" stroke-width="1.2" />
+            <ellipse cx="66" cy="18" rx="6.5" ry="3.5" transform="rotate(-45 66 18)" fill="#DCE6F0" stroke="#7E9B84" stroke-width="1.2" />
+
+            <!-- Pequeño brote dorado central inferior -->
+            <circle cx="48" cy="83" r="3" fill="#DFC584" stroke="#B89548" stroke-width="1.1" />
+          </svg>
+        </div>
+      </div>
+
+      <p class="mt-3 text-center text-xs sm:text-sm leading-relaxed text-tintaSuave">
+        Deja que tu propósito pese más que tus distracciones. Cuídate antes de llegar al límite y organiza tu avance con calma.
+      </p>
+
+      <!-- BOTÓN DESTACADO: AGENDA Y COMPROMISO CON UNO MISMO -->
+      <div class="mt-4">
+        <button
+          id="btn-abrir-compromiso"
+          type="button"
+          onclick="abrirCompromisoYChecklist()"
+          class="boton-brujula w-full rounded-2xl px-4 py-3.5 text-sm sm:text-base font-semibold tracking-wide flex items-center justify-center gap-2.5 cursor-pointer"
+        >
+          <svg class="w-5 h-5 shrink-0 text-oroClaro" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          <span>Agenda y compromiso con uno mismo · PDF Rutinas</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- NAVEGACIÓN RÁPIDA EN PESTAÑAS TÁCTILES -->
+    <nav aria-label="Secciones principales" class="mb-4 grid grid-cols-3 gap-2">
+      <button
+        type="button"
+        id="tab-citas"
+        onclick="cambiarPestana('citas')"
+        class="pestana-btn rounded-2xl px-3 py-2.5 text-xs sm:text-sm font-semibold transition cursor-pointer bg-niebla text-nieblaOscura border border-oro/30"
+      >
+        📅 Citas y Agenda
+      </button>
+      <button
+        type="button"
+        id="tab-avisos"
+        onclick="cambiarPestana('avisos')"
+        class="pestana-btn rounded-2xl px-3 py-2.5 text-xs sm:text-sm font-semibold transition cursor-pointer tarjeta-pastel text-tintaSuave"
+      >
+        🌿 Avisos Bienestar
+      </button>
+      <button
+        type="button"
+        id="tab-compromiso"
+        onclick="cambiarPestana('compromiso')"
+        class="pestana-btn rounded-2xl px-3 py-2.5 text-xs sm:text-sm font-semibold transition cursor-pointer tarjeta-pastel text-tintaSuave"
+      >
+        🧭 Compromiso 2027
+      </button>
+    </nav>
+
+    <!-- BANNER DE AVISOS ACTIVOS / MENSAJES DEL SISTEMA (SIN ALERT) -->
+    <div id="banner-notificacion" class="hidden mb-4 rounded-2xl border border-oro/50 bg-melocoton/85 px-4 py-3 text-xs sm:text-sm text-tinta flex items-start justify-between gap-3 shadow-sm">
+      <div id="banner-texto" class="leading-relaxed"></div>
+      <button
+        type="button"
+        onclick="ocultarBanner()"
+        aria-label="Cerrar aviso"
+        class="rounded-lg px-2 py-1 text-xs font-semibold text-melocotonOscuro hover:bg-white/50 cursor-pointer shrink-0"
+      >
+        ✕
+      </button>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- SECCIÓN 1: CITAS Y VOLCADO A LA AGENDA DEL MÓVIL (.ICS Y TEXTO RÁPIDO) -->
+    <!-- ===================================================================== -->
+    <section id="seccion-citas" class="seccion-panel space-y-4">
+      <div class="tarjeta-pastel rounded-3xl p-4 sm:p-5">
+        <div class="flex items-center justify-between gap-2 mb-3">
+          <div>
+            <h2 class="font-serif text-2xl font-semibold text-tinta">Citas y volcado a agenda</h2>
+            <p class="text-xs text-tintaSuave">Guarda citas y expórtalas a tu calendario móvil (.ics) o cópialas al instante.</p>
+          </div>
+          <span class="rounded-full bg-niebla px-2.5 py-1 text-[11px] font-semibold text-nieblaOscura">
+            <span id="contador-citas">0</span> citas
+          </span>
+        </div>
+
+        <form id="form-cita" onsubmit="guardarCita(event)" class="space-y-3">
+          <div>
+            <label for="cita-titulo" class="block text-xs font-medium text-tinta mb-1">Título de la cita o bloqueo de foco</label>
+            <input
+              id="cita-titulo"
+              type="text"
+              required
+              placeholder="Ej. Revisión médica preventiva / Bloque propósito 2027"
+              class="w-full rounded-xl border border-oro/35 bg-crema/90 px-3.5 py-2.5 text-sm text-tinta placeholder:text-tintaSuave/60 focus:border-oro focus:outline-none"
+            />
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            <div>
+              <label for="cita-fecha" class="block text-xs font-medium text-tinta mb-1">Fecha</label>
+              <input
+                id="cita-fecha"
+                type="date"
+                required
+                class="w-full rounded-xl border border-oro/35 bg-crema/90 px-3 py-2 text-sm text-tinta focus:border-oro focus:outline-none"
+              />
+            </div>
+            <div>
+              <label for="cita-hora" class="block text-xs font-medium text-tinta mb-1">Hora inicio</label>
+              <input
+                id="cita-hora"
+                type="time"
+                required
+                value="09:00"
+                class="w-full rounded-xl border border-oro/35 bg-crema/90 px-3 py-2 text-sm text-tinta focus:border-oro focus:outline-none"
+              />
+            </div>
+            <div>
+              <label for="cita-duracion" class="block text-xs font-medium text-tinta mb-1">Duración (min)</label>
+              <input
+                id="cita-duracion"
+                type="number"
+                min="10"
+                max="480"
+                step="5"
+                value="45"
+                class="w-full rounded-xl border border-oro/35 bg-crema/90 px-3 py-2 text-sm text-tinta focus:border-oro focus:outline-none"
+              />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div>
+              <label for="cita-lugar" class="block text-xs font-medium text-tinta mb-1">Lugar o enlace (opcional)</label>
+              <input
+                id="cita-lugar"
+                type="text"
+                placeholder="Ej. Consulta / Casa / Paseo"
+                class="w-full rounded-xl border border-oro/35 bg-crema/90 px-3.5 py-2 text-sm text-tinta placeholder:text-tintaSuave/60 focus:border-oro focus:outline-none"
+              />
+            </div>
+            <div>
+              <label for="cita-nota" class="block text-xs font-medium text-tinta mb-1">Nota o propósito vinculado</label>
+              <input
+                id="cita-nota"
+                type="text"
+                placeholder="Ej. Cuidarme antes de llegar al límite"
+                class="w-full rounded-xl border border-oro/35 bg-crema/90 px-3.5 py-2 text-sm text-tinta placeholder:text-tintaSuave/60 focus:border-oro focus:outline-none"
+              />
+            </div>
+          </div>
+
+          <div class="pt-1 flex flex-wrap gap-2">
+            <button
+              type="submit"
+              class="flex-1 min-w-[150px] rounded-xl bg-niebla px-4 py-2.5 text-xs sm:text-sm font-semibold text-nieblaOscura border border-nieblaOscura/25 hover:brightness-95 transition cursor-pointer"
+            >
+              + Guardar cita
+            </button>
+            <button
+              type="button"
+              onclick="descargarICS()"
+              class="flex-1 min-w-[150px] rounded-xl bg-salvia px-4 py-2.5 text-xs sm:text-sm font-semibold text-salviaOscura border border-salviaOscura/25 hover:brightness-95 transition cursor-pointer"
+            >
+              📲 Volcar a Agenda (.ics)
+            </button>
+          </div>
+        </form>
+
+        <!-- Volcado rápido en texto para copiar/pegar en notas, WhatsApp o calendario -->
+        <div class="mt-4 pt-3 border-t border-oro/20 flex flex-wrap items-center justify-between gap-2">
+          <span class="text-xs text-tintaSuave">Volcado rápido de citas en texto:</span>
+          <div class="flex gap-2">
+            <button
+              type="button"
+              onclick="copiarTextoCitas()"
+              class="rounded-xl bg-pergamino px-3 py-1.5 text-xs font-medium text-tinta border border-oro/30 hover:bg-melocoton/50 transition cursor-pointer"
+            >
+              Copiar resumen
+            </button>
+            <button
+              type="button"
+              onclick="alternarCajaTexto()"
+              class="rounded-xl bg-pergamino px-3 py-1.5 text-xs font-medium text-tinta border border-oro/30 hover:bg-melocoton/50 transition cursor-pointer"
+            >
+              Ver / Pegar texto
+            </button>
+          </div>
+        </div>
+
+        <div id="caja-texto-citas" class="hidden mt-3 space-y-2">
+          <textarea
+            id="area-texto-citas"
+            rows="4"
+            placeholder="Aquí verás tus citas formateadas o puedes pegar líneas como: 2027-01-12 10:00 | Revisión | Nota"
+            class="w-full rounded-xl border border-oro/35 bg-crema p-3 text-xs text-tinta focus:border-oro focus:outline-none"
+          ></textarea>
+          <button
+            type="button"
+            onclick="importarLineasCitas()"
+            class="rounded-xl bg-melocoton px-3 py-1.5 text-xs font-semibold text-melocotonOscuro border border-melocotonOscuro/20 cursor-pointer"
+          >
+            Importar líneas a mi lista
+          </button>
+        </div>
+      </div>
+
+      <!-- Listado de citas guardadas -->
+      <div id="lista-citas" class="space-y-2.5"></div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SECCIÓN 2: AVISOS DE ORGANIZACIÓN PERSONAL Y BIENESTAR               -->
+    <!-- ===================================================================== -->
+    <section id="seccion-avisos" class="seccion-panel hidden space-y-4">
+      <div class="tarjeta-pastel rounded-3xl p-4 sm:p-5">
+        <div class="flex flex-wrap items-start justify-between gap-2 mb-3">
+          <div>
+            <h2 class="font-serif text-2xl font-semibold text-tinta">Avisos de organización y bienestar</h2>
+            <p class="text-xs text-tintaSuave">Escucha tus señales a tiempo: cuidarte no es lo último ni exige sentirte perfecto antes de empezar.</p>
+          </div>
+          <button
+            type="button"
+            onclick="solicitarPermisoNotificaciones()"
+            class="rounded-xl bg-salvia px-3 py-1.5 text-xs font-semibold text-salviaOscura border border-salviaOscura/25 hover:brightness-95 transition cursor-pointer"
+          >
+            🔔 Activar avisos móvil
+          </button>
+        </div>
+
+        <!-- Crear aviso personalizado -->
+        <form id="form-aviso" onsubmit="agregarAvisoPersonalizado(event)" class="space-y-2.5 rounded-2xl bg-crema/80 p-3.5 border border-oro/25 mb-4">
+          <p class="text-xs font-semibold text-tinta">Crear recordatorio consciente</p>
+          <input
+            id="aviso-texto"
+            type="text"
+            required
+            placeholder="Ej. Pausa de 5 min: revisar si estoy cansado o disperso antes de seguir"
+            class="w-full rounded-xl border border-oro/35 bg-white/90 px-3 py-2 text-sm text-tinta placeholder:text-tintaSuave/60 focus:border-oro focus:outline-none"
+          />
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label for="aviso-hora" class="block text-[11px] text-tintaSuave mb-1">Hora de aviso</label>
+              <input
+                id="aviso-hora"
+                type="time"
+                value="18:30"
+                class="w-full rounded-xl border border-oro/35 bg-white/90 px-3 py-1.5 text-xs text-tinta focus:border-oro focus:outline-none"
+              />
+            </div>
+            <div>
+              <label for="aviso-eje" class="block text-[11px] text-tintaSuave mb-1">Enfoque</label>
+              <select
+                id="aviso-eje"
+                class="w-full rounded-xl border border-oro/35 bg-white/90 px-3 py-1.5 text-xs text-tinta focus:border-oro focus:outline-none"
+              >
+                <option value="Cuidado preventivo">Cuidado preventivo</option>
+                <option value="Propósito vs. distracción">Propósito vs. distracción</option>
+                <option value="Nivel mínimo diario">Nivel mínimo diario</option>
+                <option value="Orden y preparación">Orden y preparación</option>
+              </select>
+            </div>
+          </div>
+          <button
+            type="submit"
+            class="w-full rounded-xl bg-melocoton px-4 py-2 text-xs sm:text-sm font-semibold text-melocotonOscuro border border-melocotonOscuro/20 hover:brightness-95 transition cursor-pointer"
+          >
+            + Añadir aviso a mi rutina
+          </button>
+        </form>
+
+        <!-- Lista de avisos activos -->
+        <div id="lista-avisos" class="space-y-2.5"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SECCIÓN 3: AGENDA Y COMPROMISO CON UNO MISMO + PDF RUTINAS SEMANALES   -->
+    <!-- ===================================================================== -->
+    <section id="seccion-compromiso" class="seccion-panel hidden space-y-4">
+      <div class="tarjeta-pastel rounded-3xl p-4 sm:p-5">
+        <div class="border-b border-oro/25 pb-3 mb-4">
+          <span class="inline-block rounded-full bg-salvia px-2.5 py-0.5 text-[11px] font-semibold text-salviaOscura mb-1">
+            Compromiso hacia 2027 · Lo ya fraguado
+          </span>
+          <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-tinta">
+            Compromiso con uno mismo
+          </h2>
+          <p class="text-xs sm:text-sm text-tintaSuave mt-1">
+            Ancla lo que ya empezó a moverse este año, escribe tu nota de diario y genera tu <strong>PDF de rutinas semanales con checklist</strong> para cumplir y compartir.
+          </p>
+        </div>
+
+        <form id="form-compromiso" onsubmit="guardarCompromiso(event)" class="space-y-4">
+          <!-- Lo que ya se fraguó este año -->
+          <div class="rounded-2xl bg-crema/85 p-3.5 border border-oro/25 space-y-2.5">
+            <h3 class="font-serif text-xl font-semibold text-tinta">1. Lo que ya se fraguó este año</h3>
+            <div>
+              <label for="comp-fraguado" class="block text-xs font-medium text-tinta mb-1">Semilla que ya germinó este año (hábito, límite o giro)</label>
+              <input
+                id="comp-fraguado"
+                type="text"
+                placeholder="Ej. Empecé a poner límites a urgencias ajenas y a caminar más a menudo"
+                class="w-full rounded-xl border border-oro/35 bg-white px-3 py-2 text-sm text-tinta focus:border-oro focus:outline-none"
+              />
+            </div>
+            <div>
+              <label for="comp-proposito" class="block text-xs font-medium text-tinta mb-1">Mi propósito central para 2027 (más fuerte que mis distracciones)</label>
+              <input
+                id="comp-proposito"
+                type="text"
+                placeholder="Ej. Avanzar con constancia en mi salud, trabajo sereno y vínculos reales"
+                class="w-full rounded-xl border border-oro/35 bg-white px-3 py-2 text-sm text-tinta focus:border-oro focus:outline-none"
+              />
+            </div>
+            <div>
+              <label for="comp-distracciones" class="block text-xs font-medium text-tinta mb-1">Distracciones a vigilar y qué haré los días sin ganas</label>
+              <input
+                id="comp-distracciones"
+                type="text"
+                placeholder="Ej. Pantalla sin rumbo o todo-o-nada → en días bajos hago solo mi nivel mínimo"
+                class="w-full rounded-xl border border-oro/35 bg-white px-3 py-2 text-sm text-tinta focus:border-oro focus:outline-none"
+              />
+            </div>
+          </div>
+
+          <!-- 3 prioridades para 2027 -->
+          <div class="rounded-2xl bg-niebla/45 p-3.5 border border-nieblaOscura/20 space-y-2">
+            <h3 class="font-serif text-xl font-semibold text-tinta">2. Mis 3 prioridades para 2027</h3>
+            <input
+              id="prio-1"
+              type="text"
+              placeholder="Prioridad 1 (Ej. Cuidar descanso y señales de desgaste antes del límite)"
+              class="w-full rounded-xl border border-oro/30 bg-white/95 px-3 py-2 text-sm text-tinta focus:border-oro focus:outline-none"
+            />
+            <input
+              id="prio-2"
+              type="text"
+              placeholder="Prioridad 2 (Ej. Sostener foco diario sin dispersarme en urgencias)"
+              class="w-full rounded-xl border border-oro/30 bg-white/95 px-3 py-2 text-sm text-tinta focus:border-oro focus:outline-none"
+            />
+            <input
+              id="prio-3"
+              type="text"
+              placeholder="Prioridad 3 (Ej. Compartir mi compromiso con mi gente y cerrar pendientes)"
+              class="w-full rounded-xl border border-oro/30 bg-white/95 px-3 py-2 text-sm text-tinta focus:border-oro focus:outline-none"
+            />
+          </div>
+
+          <!-- Rutinas semanales: Nivel mínimo vs Nivel ideal -->
+          <div class="rounded-2xl bg-salvia/45 p-3.5 border border-salviaOscura/20 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="font-serif text-xl font-semibold text-tinta">3. Rutinas semanales (Mínimo vs. Ideal)</h3>
+              <button
+                type="button"
+                onclick="anadirRutinaSemanal()"
+                class="rounded-xl bg-white px-2.5 py-1 text-xs font-semibold text-salviaOscura border border-salviaOscura/25 hover:bg-salvia/30 cursor-pointer"
+              >
+                + Rutina
+              </button>
+            </div>
+            <p class="text-xs text-tintaSuave">
+              El <strong>nivel mínimo</strong> te salva en días difíciles; el <strong>nivel ideal</strong> marca tu mejor ritmo.
+            </p>
+            <div id="contenedor-rutinas" class="space-y-2.5"></div>
+          </div>
+
+          <!-- Diario breve y firma de compromiso -->
+          <div class="rounded-2xl bg-melocoton/45 p-3.5 border border-melocotonOscuro/20 space-y-2.5">
+            <h3 class="font-serif text-xl font-semibold text-tinta">4. Diario breve y firma de compromiso</h3>
+            <div>
+              <label for="comp-diario" class="block text-xs font-medium text-tinta mb-1">Nota de diario para compartir con quienes quiero (o recordar hoy)</label>
+              <textarea
+                id="comp-diario"
+                rows="3"
+                placeholder="Escribe aquí lo que estás sintiendo, agradeciendo o pidiendo a tu entorno cercano..."
+                class="w-full rounded-xl border border-oro/35 bg-white/95 px-3 py-2 text-sm text-tinta focus:border-oro focus:outline-none"
+              ></textarea>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div>
+                <label for="comp-firma" class="block text-xs font-medium text-tinta mb-1">Tu nombre / firma</label>
+                <input
+                  id="comp-firma"
+                  type="text"
+                  placeholder="Tu nombre"
+                  class="w-full rounded-xl border border-oro/35 bg-white/95 px-3 py-2 text-sm text-tinta focus:border-oro focus:outline-none"
+                />
+              </div>
+              <div>
+                <label for="comp-fecha" class="block text-xs font-medium text-tinta mb-1">Fecha del acuerdo</label>
+                <input
+                  id="comp-fecha"
+                  type="date"
+                  class="w-full rounded-xl border border-oro/35 bg-white/95 px-3 py-2 text-sm text-tinta focus:border-oro focus:outline-none"
+                />
+              </div>
+            </div>
+            <div>
+              <label for="comp-red" class="block text-xs font-medium text-tinta mb-1">Personas cercanas con las que comparto este compromiso</label>
+              <input
+                id="comp-red"
+                type="text"
+                placeholder="Ej. Familia, pareja o amistades cercanas que me acompañan"
+                class="w-full rounded-xl border border-oro/35 bg-white/95 px-3 py-2 text-sm text-tinta focus:border-oro focus:outline-none"
+              />
+            </div>
+          </div>
+
+          <!-- Acciones: Guardar compromiso y Generar PDF de rutinas semanales con checklist -->
+          <div class="flex flex-col sm:flex-row gap-2.5 pt-1">
+            <button
+              type="submit"
+              class="flex-1 rounded-2xl bg-niebla px-4 py-3 text-xs sm:text-sm font-semibold text-nieblaOscura border border-nieblaOscura/25 hover:brightness-95 transition cursor-pointer"
+            >
+              💾 Guardar compromiso
+            </button>
+            <button
+              type="button"
+              onclick="generarPDFRutinasChecklist()"
+              class="boton-brujula flex-1 rounded-2xl px-4 py-3 text-xs sm:text-sm font-semibold cursor-pointer"
+            >
+              📄 Generar PDF · Rutinas y Checklist
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- PIE DE PÁGINA CON AUTORÍA EXPLÍCITA Y LOGOTIPO PURO DE LIBROESCOLAR.ES DEBAJO -->
+    <footer id="autoria" class="mt-6 rounded-2xl border border-oro/30 bg-crema/85 px-4 py-4 text-center text-xs text-tintaSuave flex flex-col items-center">
+      <p class="font-semibold text-tinta">libroescolar.es — Todos los derechos reservados · Jesús Ruiz Medina</p>
+      <a href="#autoria" class="mt-2.5 inline-flex flex-col items-center focus:outline-none" title="libroescolar.es — Jesús Ruiz Medina">
+        <svg width="160" height="84" viewBox="0 0 220 112" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Logo libroescolar.es" class="transition-transform duration-200 hover:scale-[1.02]">
+          <!-- Rectángulo verde redondeado inferior -->
+          <rect x="44" y="34" width="122" height="44" rx="11" stroke="#00B800" stroke-width="6.5" fill="none" />
+          <!-- Rectángulo azul superior derecho -->
+          <rect x="88" y="10" width="114" height="47" stroke="#1E40FF" stroke-width="6.5" fill="#FFFFFF" fill-opacity="0.7" />
+          <!-- Intersección amarilla en el cruce del rectángulo azul y verde redondeado -->
+          <path d="M91 37.5H124.5V53.5H91V37.5Z" fill="#FFF200" />
+          <!-- Óvalo rojo inclinado a la izquierda -->
+          <ellipse cx="64" cy="33" rx="56" ry="24" transform="rotate(-8 64 33)" stroke="#FF1E1E" stroke-width="6.5" fill="none" />
+          <!-- Texto inferior libroescolar.es -->
+          <text x="110" y="101" text-anchor="middle" fill="#1F2923" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-weight="700" font-size="21" letter-spacing="1.2">libroescolar.es</text>
+        </svg>
+      </a>
+      <p class="mt-1.5 text-[11px]">
+        MINDSET · Plan 2027 · Datos almacenados localmente en tu navegador sin esperas ni cargas pesadas.
+      </p>
+    </footer>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- PLANTILLA IMPRIMIBLE / EXPORTABLE A PDF: RUTINAS SEMANALES CON CHECKLIST -->
+  <!-- ======================================================================= -->
+  <div id="zona-impresion-pdf" aria-hidden="true"></div>
+
+  <script>
+    /**
+     * Claves de almacenamiento local para carga instantánea y persistencia en el móvil.
+     */
+    const STORAGE_KEYS = {
+      CITAS: 'estados_mentales_2027_citas_v1',
+      AVISOS: 'estados_mentales_2027_avisos_v1',
+      COMPROMISO: 'estados_mentales_2027_compromiso_v1'
+    };
+
+    const DIAS_SEMANA = ['Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb', 'Dom'];
+
+    let estadoCitas = [];
+    let estadoAvisos = [];
+    let estadoCompromiso = {};
+
+    function citasPorDefecto() {
+      const hoy = new Date();
+      const yyyy = hoy.getFullYear();
+      const mm = String(hoy.getMonth() + 1).padStart(2, '0');
+      const dd = String(hoy.getDate()).padStart(2, '0');
+      return [
+        {
+          id: 'cita-1',
+          titulo: 'Revisión de propósito 2027 y cierre de pendientes',
+          fecha: `${yyyy}-${mm}-${dd}`,
+          hora: '18:00',
+          duracion: 30,
+          lugar: 'Espacio tranquilo',
+          nota: 'Preparar el terreno antes de enero'
+        }
+      ];
+    }
+
+    function avisosPorDefecto() {
+      return [
+        {
+          id: 'aviso-1',
+          texto: 'Cuidarte no es lo último: no esperes a sentirte al límite para descansar o moverte.',
+          hora: '12:30',
+          eje: 'Cuidado preventivo',
+          activo: true
+        },
+        {
+          id: 'aviso-2',
+          texto: 'Revisa tus señales: ¿hay cansancio acumulado, irritabilidad o ganas de desconectar a lo loco?',
+          hora: '17:30',
+          eje: 'Cuidado preventivo',
+          activo: true
+        },
+        {
+          id: 'aviso-3',
+          texto: 'Deja que tu propósito pese más que tus distracciones: ¿qué paso mínimo toca hoy?',
+          hora: '20:00',
+          eje: 'Propósito vs. distracción',
+          activo: true
+        }
+      ];
+    }
+
+    function compromisoPorDefecto() {
+      const hoy = new Date().toISOString().slice(0, 10);
+      return {
+        fraguado: 'He ido tomando conciencia de mis límites y de lo que ya empezó a moverse este año.',
+        proposito: 'Que mi propósito pese más que mis distracciones y cuidar mi bienestar antes de llegar al límite.',
+        distracciones: 'Evitar el todo-o-nada y la dispersión; en días sin ganas cumplo el nivel mínimo.',
+        prio1: 'Cuidar energía, descanso y señales tempranas de desgaste',
+        prio2: 'Sostener foco diario con avance constante y realista',
+        prio3: 'Compartir mi compromiso con mi gente y cerrar pendientes',
+        firma: 'Jesús Ruiz Medina',
+        fecha: hoy,
+        red: 'Familia y personas cercanas',
+        diarioNota: 'Este año que termina me ha ayudado a asentar un cambio real. En 2027 quiero avanzar con constancia, cuidarme antes de llegar al límite y apoyar mi rumbo en la gente que quiero.',
+        rutinas: [
+          {
+            nombre: 'Cuidado físico y pausa consciente',
+            minimo: '10 min de estiramiento o caminata suave',
+            ideal: '30–40 min de movimiento + pausa sin pantallas'
+          },
+          {
+            nombre: 'Foco en lo que importa (Plan 2027)',
+            minimo: '1 paso de 15 min en mi prioridad del día',
+            ideal: '45–60 min de bloque protegido sin distracciones'
+          },
+          {
+            nombre: 'Cierre sereno y orden del día',
+            minimo: 'Marcar checklist y dejar 1 tarea lista para mañana',
+            ideal: 'Revisar señales del día, ordenar espacio y desconectar a tiempo'
+          }
+        ]
+      };
+    }
+
+    function cargarDatos() {
+      try {
+        const rawCitas = localStorage.getItem(STORAGE_KEYS.CITAS);
+        estadoCitas = rawCitas ? JSON.parse(rawCitas) : citasPorDefecto();
+      } catch (e) {
+        estadoCitas = citasPorDefecto();
+      }
+
+      try {
+        const rawAvisos = localStorage.getItem(STORAGE_KEYS.AVISOS);
+        estadoAvisos = rawAvisos ? JSON.parse(rawAvisos) : avisosPorDefecto();
+      } catch (e) {
+        estadoAvisos = avisosPorDefecto();
+      }
+
+      try {
+        const rawComp = localStorage.getItem(STORAGE_KEYS.COMPROMISO);
+        estadoCompromiso = rawComp ? { ...compromisoPorDefecto(), ...JSON.parse(rawComp) } : compromisoPorDefecto();
+        if (!Array.isArray(estadoCompromiso.rutinas) || estadoCompromiso.rutinas.length === 0) {
+          estadoCompromiso.rutinas = compromisoPorDefecto().rutinas;
+        }
+      } catch (e) {
+        estadoCompromiso = compromisoPorDefecto();
+      }
+    }
+
+    function guardarStorage(clave, valor) {
+      try {
+        localStorage.setItem(clave, JSON.stringify(valor));
+      } catch (e) {
+        mostrarBanner('No se pudo guardar en el almacenamiento local del navegador.');
+      }
+    }
+
+    function mostrarBanner(mensaje) {
+      const banner = document.getElementById('banner-notificacion');
+      const texto = document.getElementById('banner-texto');
+      if (!banner || !texto) return;
+      texto.textContent = mensaje;
+      banner.classList.remove('hidden');
+    }
+
+    function ocultarBanner() {
+      const banner = document.getElementById('banner-notificacion');
+      if (banner) banner.classList.add('hidden');
+    }
+
+    function cambiarPestana(nombre) {
+      const paneles = {
+        citas: document.getElementById('seccion-citas'),
+        avisos: document.getElementById('seccion-avisos'),
+        compromiso: document.getElementById('seccion-compromiso')
+      };
+
+      const botones = {
+        citas: document.getElementById('tab-citas'),
+        avisos: document.getElementById('tab-avisos'),
+        compromiso: document.getElementById('tab-compromiso')
+      };
+
+      const estilosActivos = {
+        citas: 'bg-niebla text-nieblaOscura border border-nieblaOscura/25',
+        avisos: 'bg-salvia text-salviaOscura border border-salviaOscura/25',
+        compromiso: 'bg-melocoton text-melocotonOscuro border border-melocotonOscuro/25'
+      };
+
+      Object.keys(paneles).forEach((key) => {
+        const activo = key === nombre;
+        if (paneles[key]) {
+          paneles[key].classList.toggle('hidden', !activo);
+        }
+        if (botones[key]) {
+          botones[key].className = 'pestana-btn rounded-2xl px-3 py-2.5 text-xs sm:text-sm font-semibold transition cursor-pointer ' +
+            (activo ? estilosActivos[key] : 'tarjeta-pastel text-tintaSuave hover:text-tinta');
+        }
+      });
+    }
+
+    function abrirCompromisoYChecklist() {
+      cambiarPestana('compromiso');
+      const sec = document.getElementById('seccion-compromiso');
+      if (sec) {
+        sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+      mostrarBanner('Módulo de Agenda y Compromiso 2027 abierto. Escribe tu diario, ajusta rutinas y genera tu PDF con checklist.');
+    }
+
+    function escapeHTML(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    /* =====================================================================
+       LÓGICA DE CITAS Y VOLCADO A AGENDA (.ICS + TEXTO)
+       ===================================================================== */
+
+    function guardarCita(event) {
+      event.preventDefault();
+      const titulo = document.getElementById('cita-titulo').value.trim();
+      const fecha = document.getElementById('cita-fecha').value;
+      const hora = document.getElementById('cita-hora').value;
+      const duracion = parseInt(document.getElementById('cita-duracion').value, 10) || 30;
+      const lugar = document.getElementById('cita-lugar').value.trim();
+      const nota = document.getElementById('cita-nota').value.trim();
+
+      if (!titulo || !fecha || !hora) return;
+
+      const nuevaCita = {
+        id: 'cita-' + Date.now(),
+        titulo,
+        fecha,
+        hora,
+        duracion,
+        lugar,
+        nota
+      };
+
+      estadoCitas.unshift(nuevaCita);
+      guardarStorage(STORAGE_KEYS.CITAS, estadoCitas);
+      renderizarCitas();
+      document.getElementById('form-cita').reset();
+      document.getElementById('cita-fecha').value = fecha;
+      document.getElementById('cita-hora').value = hora;
+      document.getElementById('cita-duracion').value = 45;
+      mostrarBanner(`Cita "${titulo}" guardada. Ya puedes volcarla a tu agenda en formato .ics.`);
+    }
+
+    function eliminarCita(id) {
+      estadoCitas = estadoCitas.filter((c) => c.id !== id);
+      guardarStorage(STORAGE_KEYS.CITAS, estadoCitas);
+      renderizarCitas();
+      mostrarBanner('Cita eliminada de tu lista local.');
+    }
+
+    function renderizarCitas() {
+      const lista = document.getElementById('lista-citas');
+      const contador = document.getElementById('contador-citas');
+      if (contador) contador.textContent = String(estadoCitas.length);
+      if (!lista) return;
+
+      if (estadoCitas.length === 0) {
+        lista.innerHTML = `
+          <div class="tarjeta-pastel rounded-2xl p-4 text-center text-xs text-tintaSuave">
+            Aún no hay citas guardadas. Añade una arriba o pega líneas de texto para volcarlas.
+          </div>`;
+        return;
+      }
+
+      lista.innerHTML = estadoCitas.map((c) => `
+        <article class="tarjeta-pastel rounded-2xl p-3.5 flex items-start justify-between gap-3">
+          <div class="space-y-1 min-w-0">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="rounded-lg bg-niebla px-2 py-0.5 text-[11px] font-semibold text-nieblaOscura">
+                ${escapeHTML(c.fecha)} · ${escapeHTML(c.hora)}
+              </span>
+              <span class="text-[11px] text-tintaSuave">${escapeHTML(c.duracion)} min</span>
+            </div>
+            <h3 class="text-sm font-semibold text-tinta break-words">${escapeHTML(c.titulo)}</h3>
+            ${c.lugar ? `<p class="text-xs text-tintaSuave">📍 ${escapeHTML(c.lugar)}</p>` : ''}
+            ${c.nota ? `<p class="text-xs italic text-tintaSuave">“${escapeHTML(c.nota)}”</p>` : ''}
+          </div>
+          <div class="flex flex-col gap-1.5 shrink-0">
+            <button
+              type="button"
+              onclick="descargarICS('${escapeHTML(c.id)}')"
+              title="Exportar esta cita a calendario"
+              class="rounded-xl bg-salvia px-2.5 py-1.5 text-[11px] font-semibold text-salviaOscura border border-salviaOscura/20 cursor-pointer"
+            >
+              .ics
+            </button>
+            <button
+              type="button"
+              onclick="eliminarCita('${escapeHTML(c.id)}')"
+              title="Borrar cita"
+              class="rounded-xl bg-melocoton/70 px-2.5 py-1.5 text-[11px] font-semibold text-melocotonOscuro cursor-pointer"
+            >
+              Borrar
+            </button>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function formatearICSLocal(fechaStr, horaStr, sumarMinutos = 0) {
+      const partesFecha = (fechaStr || '2027-01-01').split('-').map(Number);
+      const partesHora = (horaStr || '09:00').split(':').map(Number);
+      const dt = new Date(
+        partesFecha[0] || 2027,
+        (partesFecha[1] || 1) - 1,
+        partesFecha[2] || 1,
+        partesHora[0] || 9,
+        partesHora[1] || 0,
+        0
+      );
+      if (sumarMinutos) {
+        dt.setMinutes(dt.getMinutes() + sumarMinutos);
+      }
+      const pad = (n) => String(n).padStart(2, '0');
+      return `${dt.getFullYear()}${pad(dt.getMonth() + 1)}${pad(dt.getDate())}T${pad(dt.getHours())}${pad(dt.getMinutes())}${pad(dt.getSeconds())}`;
+    }
+
+    function formatearDTSTAMPUTC() {
+      const now = new Date();
+      const pad = (n) => String(n).padStart(2, '0');
+      return `${now.getUTCFullYear()}${pad(now.getUTCMonth() + 1)}${pad(now.getUTCDate())}T${pad(now.getUTCHours())}${pad(now.getUTCMinutes())}${pad(now.getUTCSeconds())}Z`;
+    }
+
+    function escaparICS(texto) {
+      return String(texto || '')
+        .replace(/\\/g, '\\\\')
+        .replace(/;/g, '\\;')
+        .replace(/,/g, '\\,')
+        .replace(/\r?\n/g, '\\n');
+    }
+
+    function descargarICS(idUnica = null) {
+      const seleccion = idUnica
+        ? estadoCitas.filter((c) => c.id === idUnica)
+        : estadoCitas;
+
+      if (!seleccion.length) {
+        mostrarBanner('No hay citas disponibles para exportar a .ics.');
+        return;
+      }
+
+      const dtstamp = formatearDTSTAMPUTC();
+      const eventos = seleccion.map((c, idx) => {
+        const dtStart = formatearICSLocal(c.fecha, c.hora, 0);
+        const dtEnd = formatearICSLocal(c.fecha, c.hora, parseInt(c.duracion, 10) || 30);
+        const uid = `${c.id || idx}-${Date.now()}@libroescolar.es`;
+        return [
+          'BEGIN:VEVENT',
+          `UID:${uid}`,
+          `DTSTAMP:${dtstamp}`,
+          `DTSTART:${dtStart}`,
+          `DTEND:${dtEnd}`,
+          `SUMMARY:${escaparICS(c.titulo)}`,
+          c.lugar ? `LOCATION:${escaparICS(c.lugar)}` : '',
+          `DESCRIPTION:${escaparICS((c.nota ? c.nota + ' — ' : '') + 'MINDSET · libroescolar.es (Jesús Ruiz Medina)')}`,
+          'END:VEVENT'
+        ].filter(Boolean).join('\r\n');
+      }).join('\r\n');
+
+      const icsContenido = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//libroescolar.es//MINDSET 2027//ES',
+        'CALSCALE:GREGORIAN',
+        'METHOD:PUBLISH',
+        eventos,
+        'END:VCALENDAR'
+      ].join('\r\n');
+
+      const blob = new Blob([icsContenido], { type: 'text/calendar;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = idUnica ? 'cita-mindset.ics' : 'agenda-mindset-2027.ics';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 4000);
+      mostrarBanner('Archivo .ics generado. En iOS/Android ábrelo desde Descargas o Compartir para añadirlo a tu calendario.');
+    }
+
+    function obtenerResumenTextoCitas() {
+      return estadoCitas
+        .map((c) => `${c.fecha} ${c.hora} | ${c.titulo}${c.lugar ? ' (' + c.lugar + ')' : ''}${c.nota ? ' — ' + c.nota : ''}`)
+        .join('\n');
+    }
+
+    function alternarCajaTexto() {
+      const caja = document.getElementById('caja-texto-citas');
+      const area = document.getElementById('area-texto-citas');
+      if (!caja || !area) return;
+      const seAbre = caja.classList.contains('hidden');
+      caja.classList.toggle('hidden');
+      if (seAbre) {
+        area.value = obtenerResumenTextoCitas();
+      }
+    }
+
+    function copiarTextoCitas() {
+      const texto = obtenerResumenTextoCitas();
+      if (!texto) {
+        mostrarBanner('No hay citas para copiar.');
+        return;
+      }
+      const areaTemporal = document.createElement('textarea');
+      areaTemporal.value = texto;
+      areaTemporal.setAttribute('readonly', '');
+      areaTemporal.style.position = 'absolute';
+      areaTemporal.style.left = '-9999px';
+      document.body.appendChild(areaTemporal);
+      areaTemporal.select();
+      try {
+        document.execCommand('copy');
+        mostrarBanner('Resumen de citas copiado al portapapeles para pegar donde quieras.');
+      } catch (e) {
+        mostrarBanner('No se pudo copiar automáticamente; abre "Ver / Pegar texto" para copiarlo manualmente.');
+      }
+      document.body.removeChild(areaTemporal);
+    }
+
+    function importarLineasCitas() {
+      const area = document.getElementById('area-texto-citas');
+      if (!area) return;
+      const lineas = area.value.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+      let agregadas = 0;
+
+      lineas.forEach((linea) => {
+        const match = linea.match(/(\d{4}-\d{2}-\d{2})?\s*(\d{2}:\d{2})?\s*\|?\s*([^|—]+)(?:[|—](.+))?/);
+        if (match && match[3]) {
+          const hoyStr = new Date().toISOString().slice(0, 10);
+          estadoCitas.unshift({
+            id: 'cita-imp-' + Date.now() + '-' + agregadas,
+            fecha: match[1] || hoyStr,
+            hora: match[2] || '09:00',
+            duracion: 30,
+            titulo: match[3].trim(),
+            lugar: '',
+            nota: (match[4] || '').trim()
+          });
+          agregadas++;
+        }
+      });
+
+      if (agregadas > 0) {
+        guardarStorage(STORAGE_KEYS.CITAS, estadoCitas);
+        renderizarCitas();
+        mostrarBanner(`Se importaron ${agregadas} cita(s) desde texto.`);
+      } else {
+        mostrarBanner('No se detectaron líneas válidas para importar.');
+      }
+    }
+
+    /* =====================================================================
+       LÓGICA DE AVISOS DE ORGANIZACIÓN PERSONAL Y BIENESTAR
+       ===================================================================== */
+
+    function agregarAvisoPersonalizado(event) {
+      event.preventDefault();
+      const texto = document.getElementById('aviso-texto').value.trim();
+      const hora = document.getElementById('aviso-hora').value || '18:00';
+      const eje = document.getElementById('aviso-eje').value;
+      if (!texto) return;
+
+      estadoAvisos.unshift({
+        id: 'aviso-' + Date.now(),
+        texto,
+        hora,
+        eje,
+        activo: true
+      });
+      guardarStorage(STORAGE_KEYS.AVISOS, estadoAvisos);
+      renderizarAvisos();
+      document.getElementById('form-aviso').reset();
+      document.getElementById('aviso-hora').value = hora;
+      mostrarBanner('Aviso de bienestar añadido.');
+    }
+
+    function alternarAviso(id) {
+      estadoAvisos = estadoAvisos.map((a) => a.id === id ? { ...a, activo: !a.activo } : a);
+      guardarStorage(STORAGE_KEYS.AVISOS, estadoAvisos);
+      renderizarAvisos();
+    }
+
+    function borrarAviso(id) {
+      estadoAvisos = estadoAvisos.filter((a) => a.id !== id);
+      guardarStorage(STORAGE_KEYS.AVISOS, estadoAvisos);
+      renderizarAvisos();
+    }
+
+    function lanzarAvisoAhora(texto) {
+      mostrarBanner('🌿 Aviso consciente: ' + texto);
+      if ('Notification' in window && Notification.permission === 'granted') {
+        try {
+          new Notification('MINDSET · Plan 2027', {
+            body: texto
+          });
+        } catch (e) {
+          // Si el navegador bloquea Notification, el banner ya muestra el aviso.
+        }
+      }
+    }
+
+    function solicitarPermisoNotificaciones() {
+      if (!('Notification' in window)) {
+        mostrarBanner('Este navegador no soporta notificaciones nativas; usarás los avisos visuales dentro de la app.');
+        return;
+      }
+      if (Notification.permission === 'granted') {
+        mostrarBanner('Las notificaciones del navegador ya están activadas para esta página.');
+        return;
+      }
+      Notification.requestPermission().then((permiso) => {
+        if (permiso === 'granted') {
+          mostrarBanner('Notificaciones activadas. También se mostrarán avisos visuales mientras tengas la app abierta.');
+        } else {
+          mostrarBanner('Permiso no concedido; los avisos seguirán activos en pantalla dentro de la app.');
+        }
+      }).catch(() => {
+        mostrarBanner('Revisa los ajustes de notificaciones de tu navegador móvil.');
+      });
+    }
+
+    function renderizarAvisos() {
+      const lista = document.getElementById('lista-avisos');
+      if (!lista) return;
+
+      lista.innerHTML = estadoAvisos.map((a) => `
+        <div class="rounded-2xl p-3.5 border ${a.activo ? 'bg-salvia/35 border-salviaOscura/20' : 'bg-pergamino/60 border-oro/20 opacity-70'} flex items-start justify-between gap-3">
+          <div class="space-y-1 min-w-0">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="rounded-lg bg-white/80 px-2 py-0.5 text-[11px] font-semibold text-tinta">${escapeHTML(a.hora)}</span>
+              <span class="rounded-lg bg-melocoton/80 px-2 py-0.5 text-[11px] font-medium text-melocotonOscuro">${escapeHTML(a.eje)}</span>
+            </div>
+            <p class="text-xs sm:text-sm text-tinta leading-snug break-words">${escapeHTML(a.texto)}</p>
+          </div>
+          <div class="flex flex-col gap-1 shrink-0">
+            <button
+              type="button"
+              onclick="lanzarAvisoAhora('${escapeHTML(a.texto.replace(/'/g, "\\'"))}')"
+              class="rounded-xl bg-white/90 px-2.5 py-1 text-[11px] font-semibold text-tinta border border-oro/25 cursor-pointer"
+            >
+              Probar
+            </button>
+            <button
+              type="button"
+              onclick="alternarAviso('${escapeHTML(a.id)}')"
+              class="rounded-xl bg-white/75 px-2.5 py-1 text-[11px] font-medium text-tintaSuave cursor-pointer"
+            >
+              ${a.activo ? 'Pausar' : 'Activar'}
+            </button>
+            <button
+              type="button"
+              onclick="borrarAviso('${escapeHTML(a.id)}')"
+              class="rounded-xl px-2 py-1 text-[11px] text-melocotonOscuro hover:bg-melocoton/50 cursor-pointer"
+            >
+              Quitar
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    let ultimaHoraAvisada = '';
+    function comprobarAvisosProgramados() {
+      const ahora = new Date();
+      const hhmm = `${String(ahora.getHours()).padStart(2, '0')}:${String(ahora.getMinutes()).padStart(2, '0')}`;
+      if (hhmm === ultimaHoraAvisada) return;
+
+      const coincidencias = estadoAvisos.filter((a) => a.activo && a.hora === hhmm);
+      if (coincidencias.length > 0) {
+        ultimaHoraAvisada = hhmm;
+        lanzarAvisoAhora(coincidencias[0].texto);
+      }
+    }
+
+    /* =====================================================================
+       COMPROMISO + DIARIO + PDF DE RUTINAS SEMANALES CON CHECKLIST
+       ===================================================================== */
+
+    function poblarFormularioCompromiso() {
+      document.getElementById('comp-fraguado').value = estadoCompromiso.fraguado || '';
+      document.getElementById('comp-proposito').value = estadoCompromiso.proposito || '';
+      document.getElementById('comp-distracciones').value = estadoCompromiso.distracciones || '';
+      document.getElementById('prio-1').value = estadoCompromiso.prio1 || '';
+      document.getElementById('prio-2').value = estadoCompromiso.prio2 || '';
+      document.getElementById('prio-3').value = estadoCompromiso.prio3 || '';
+      document.getElementById('comp-diario').value = estadoCompromiso.diarioNota || '';
+      document.getElementById('comp-firma').value = estadoCompromiso.firma || '';
+      document.getElementById('comp-fecha').value = estadoCompromiso.fecha || new Date().toISOString().slice(0, 10);
+      document.getElementById('comp-red').value = estadoCompromiso.red || '';
+      renderizarCamposRutinas();
+    }
+
+    function renderizarCamposRutinas() {
+      const cont = document.getElementById('contenedor-rutinas');
+      if (!cont) return;
+
+      cont.innerHTML = estadoCompromiso.rutinas.map((r, i) => `
+        <div class="rounded-xl bg-white/90 p-3 border border-salviaOscura/20 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <input
+              type="text"
+              value="${escapeHTML(r.nombre)}"
+              onchange="actualizarRutina(${i}, 'nombre', this.value)"
+              placeholder="Nombre de la rutina semanal"
+              class="flex-1 rounded-lg border border-oro/30 bg-crema/60 px-2.5 py-1.5 text-xs sm:text-sm font-semibold text-tinta focus:border-oro focus:outline-none"
+            />
+            ${estadoCompromiso.rutinas.length > 1 ? `
+              <button
+                type="button"
+                onclick="quitarRutina(${i})"
+                class="rounded-lg px-2 py-1 text-xs text-melocotonOscuro hover:bg-melocoton/40 cursor-pointer"
+              >✕</button>
+            ` : ''}
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <input
+              type="text"
+              value="${escapeHTML(r.minimo)}"
+              onchange="actualizarRutina(${i}, 'minimo', this.value)"
+              placeholder="Nivel mínimo (días sin ganas)"
+              class="rounded-lg border border-oro/25 bg-white px-2.5 py-1.5 text-xs text-tinta focus:border-oro focus:outline-none"
+            />
+            <input
+              type="text"
+              value="${escapeHTML(r.ideal)}"
+              onchange="actualizarRutina(${i}, 'ideal', this.value)"
+              placeholder="Nivel ideal (días con impulso)"
+              class="rounded-lg border border-oro/25 bg-white px-2.5 py-1.5 text-xs text-tinta focus:border-oro focus:outline-none"
+            />
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function actualizarRutina(indice, campo, valor) {
+      if (!estadoCompromiso.rutinas[indice]) return;
+      estadoCompromiso.rutinas[indice][campo] = valor;
+    }
+
+    function anadirRutinaSemanal() {
+      estadoCompromiso.rutinas.push({
+        nombre: 'Nueva rutina semanal',
+        minimo: 'Paso mínimo de 10 min',
+        ideal: 'Bloque ideal de 30 min'
+      });
+      renderizarCamposRutinas();
+    }
+
+    function quitarRutina(indice) {
+      if (estadoCompromiso.rutinas.length <= 1) return;
+      estadoCompromiso.rutinas.splice(indice, 1);
+      renderizarCamposRutinas();
+    }
+
+    function recolectarCompromisoDesdeUI() {
+      estadoCompromiso = {
+        ...estadoCompromiso,
+        fraguado: document.getElementById('comp-fraguado').value.trim(),
+        proposito: document.getElementById('comp-proposito').value.trim(),
+        distracciones: document.getElementById('comp-distracciones').value.trim(),
+        prio1: document.getElementById('prio-1').value.trim(),
+        prio2: document.getElementById('prio-2').value.trim(),
+        prio3: document.getElementById('prio-3').value.trim(),
+        diarioNota: document.getElementById('comp-diario').value.trim(),
+        firma: document.getElementById('comp-firma').value.trim(),
+        fecha: document.getElementById('comp-fecha').value,
+        red: document.getElementById('comp-red').value.trim()
+      };
+      return estadoCompromiso;
+    }
+
+    function guardarCompromiso(event) {
+      event.preventDefault();
+      recolectarCompromisoDesdeUI();
+      guardarStorage(STORAGE_KEYS.COMPROMISO, estadoCompromiso);
+      mostrarBanner('Tu compromiso hacia 2027, diario y rutinas semanales se han guardado.');
+    }
+
+    function generarPDFRutinasChecklist() {
+      const datos = recolectarCompromisoDesdeUI();
+      guardarStorage(STORAGE_KEYS.COMPROMISO, datos);
+
+      const zonaPDF = document.getElementById('zona-impresion-pdf');
+      if (!zonaPDF) return;
+
+      const filasRutinas = (datos.rutinas || []).map((r) => {
+        const casillasDias = DIAS_SEMANA.map((dia) => `
+          <td style="text-align:center; padding:6px 4px; border:1px solid #D8C79E; font-size:10pt;">
+            <span style="display:inline-block; width:14px; height:14px; border:1.5px solid #4C6652; border-radius:3px; vertical-align:middle;"></span>
+            <div style="font-size:8pt; color:#665F55; margin-top:2px;">${dia}</div>
+          </td>
+        `).join('');
+
+        return `
+          <tr>
+            <td style="padding:8px; border:1px solid #D8C79E; vertical-align:top;">
+              <div style="font-weight:700; color:#2E2B26; font-size:10.5pt;">${escapeHTML(r.nombre || 'Rutina')}</div>
+              <div style="font-size:9pt; color:#4C6652; margin-top:2px;"><strong>Mínimo:</strong> ${escapeHTML(r.minimo || '—')}</div>
+              <div style="font-size:9pt; color:#465F78;"><strong>Ideal:</strong> ${escapeHTML(r.ideal || '—')}</div>
+            </td>
+            ${casillasDias}
+          </tr>
+        `;
+      }).join('');
+
+      zonaPDF.innerHTML = `
+        <div class="hoja-pdf">
+          <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #D8C79E; padding-bottom:10px; margin-bottom:12px;">
+            <div>
+              <div style="font-family:'Cormorant Garamond', Georgia, serif; font-size:20pt; font-weight:700; letter-spacing:1px; color:#2E2B26;">
+                MINDSET · RUTINAS SEMANALES Y DIARIO 2027
+              </div>
+              <div style="font-size:9pt; color:#665F55;">
+                Actitud mental a diario · Checklist y compromiso · libroescolar.es — Todos los derechos reservados · Jesús Ruiz Medina
+              </div>
+            </div>
+            <div style="text-align:right; font-size:9pt; color:#665F55;">
+              <div><strong>Fecha:</strong> ${escapeHTML(datos.fecha || '—')}</div>
+              <div><strong>Compromiso:</strong> ${escapeHTML(datos.firma || '—')}</div>
+            </div>
+          </div>
+
+          <div style="background:#FAF6EE; border:1px solid #E5D7B5; border-radius:8px; padding:10px 12px; margin-bottom:12px; font-size:9.5pt;">
+            <div><strong>Lo ya fraguado este año:</strong> ${escapeHTML(datos.fraguado || '—')}</div>
+            <div style="margin-top:4px;"><strong>Propósito 2027:</strong> ${escapeHTML(datos.proposito || '—')}</div>
+            <div style="margin-top:4px;"><strong>Distracciones y días sin ganas:</strong> ${escapeHTML(datos.distracciones || '—')}</div>
+            <div style="margin-top:6px;">
+              <strong>3 Prioridades:</strong>
+              1) ${escapeHTML(datos.prio1 || '—')} ·
+              2) ${escapeHTML(datos.prio2 || '—')} ·
+              3) ${escapeHTML(datos.prio3 || '—')}
+            </div>
+            ${datos.diarioNota ? `<div style="margin-top:6px; padding-top:6px; border-top:1px dashed #DFC584;"><strong>Nota de diario:</strong> ${escapeHTML(datos.diarioNota)}</div>` : ''}
+          </div>
+
+          <h3 style="font-family:'Cormorant Garamond', Georgia, serif; font-size:15pt; margin:0 0 8px 0; color:#2E2B26;">
+            Checklist semanal de rutinas (marca cada casilla al cumplir)
+          </h3>
+
+          <table style="width:100%; border-collapse:collapse; margin-bottom:14px;">
+            <thead>
+              <tr style="background:#DCE6DC; color:#2E2B26; font-size:9.5pt;">
+                <th style="text-align:left; padding:7px 8px; border:1px solid #D8C79E;">Rutina (Nivel mínimo / Ideal)</th>
+                ${DIAS_SEMANA.map((d) => `<th style="padding:7px 4px; border:1px solid #D8C79E; width:44px;">${d}</th>`).join('')}
+              </tr>
+            </thead>
+            <tbody>
+              ${filasRutinas}
+            </tbody>
+          </table>
+
+          <div style="display:flex; justify-content:space-between; align-items:flex-end; border-top:1px dashed #B89548; padding-top:10px; font-size:9pt; color:#4A443C;">
+            <div>
+              <div><strong>Red con la que comparto este compromiso:</strong> ${escapeHTML(datos.red || '—')}</div>
+              <div style="margin-top:2px; font-style:italic;">Cuidarte no es lo último. Deja que tu propósito sea más fuerte que tus distracciones.</div>
+            </div>
+            <div style="text-align:right; min-width:160px;">
+              <div style="border-bottom:1px solid #2E2B26; padding-bottom:2px; font-family:'Cormorant Garamond', Georgia, serif; font-size:13pt; font-style:italic;">
+                ${escapeHTML(datos.firma || 'Firma')}
+              </div>
+              <div style="font-size:8pt; color:#665F55; margin-top:2px;">Firma de compromiso personal</div>
+            </div>
+          </div>
+        </div>
+      `;
+
+      zonaPDF.setAttribute('aria-hidden', 'false');
+      window.print();
+      setTimeout(() => {
+        zonaPDF.setAttribute('aria-hidden', 'true');
+      }, 600);
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      cargarDatos();
+      const hoyStr = new Date().toISOString().slice(0, 10);
+      const inputFechaCita = document.getElementById('cita-fecha');
+      if (inputFechaCita && !inputFechaCita.value) {
+        inputFechaCita.value = hoyStr;
+      }
+      renderizarCitas();
+      renderizarAvisos();
+      poblarFormularioCompromiso();
+      cambiarPestana('citas');
+      setInterval(comprobarAvisosProgramados, 30000);
+    });
+  </script>
+</body>
+</html>
